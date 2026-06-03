@@ -6,7 +6,8 @@ while True:
     print("--Bienvenido a Black jack en python--")
     print("Elija una opción")
     print("1. Jugar")
-    print("2. Salir del juego")
+    print("2. Reglas")
+    print("3. Salir del juego")
     opcion = int(input())
     print("cargando...")
     time.sleep(3)
@@ -171,6 +172,15 @@ while True:
                     case any:
                         print("Seleccione una de las opciones")
         case 2:
+            print("a. El bot tendrá un numero aleatorio entre el rango que le permita su dificultad.")
+            print("b. Al inicio tendrás una carta al azar entre 1 y 11")
+            print("c. Podras pedir cartas para acercarte a 21 (No se repiten)")
+            print("d. Cuando pasas terminas la partida.")
+            print("e. El jugador que esté más cerca de 21 es el ganador.")
+            print("f. Dado caso de que la suma de las cartas de ambos superen 21, ganará el que menos tenga.")
+            print("g. Diviertete!!")
+            time.sleep(2)
+        case 3:
             print("Saliendo...")
             time.sleep(3)
             sys.exit()
