@@ -1,4 +1,6 @@
 cartas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+ecofija = 100 #economía fija para transferir al jugador
+dolores = 0 #Economía progresiva del jugador
 import time
 import random
 import sys
@@ -8,32 +10,40 @@ while True:
     print("1. Jugar")
     print("2. Reglas")
     print("3. Salir del juego")
+    #Añadir un sistema de registro de usuario
+    #Añadir sistema de ranking
+    #Añadir economía (Dolores)
     opcion = int(input())
-    print("cargando...")
-    time.sleep(3)
     match opcion:
         case 1:
-            z = 0
-            while z == 0:
+            print("cargando...")
+            time.sleep(3)
+            while True:
                 print("---Seleccione la dificultad---")
-                print("1. facil, el bot tendrá entre 12-18; podras ver saber sus cartas")
-                print("2. Normal, el bot tendrá entre 17-24; no podras saber sus cartas")
-                print("3. Dificil, el bot siempre tiene entre 20-21 cartas")
+                print("1. facil") #Se planta en 15
+                print("2. Normal") # Se planta en 17
+                print("3. Dificil") #Se planta en 19
                 print("4. Volver al menú")
                 opcion2 = int(input())
                 match opcion2:
                     case 1:
                         copiacartas = cartas.copy()
+                        copiacartasbot = cartas.copy()
                         print("comenzando el juego...")
                         player = []
-                        cartaspc = random.randint(12, 18)
-                        pchoise = random.choice(copiacartas)
-                        player.append(pchoise)
+                        bot = []
+                        c = 0
+                        while c <= 1:
+                            playercartas = random.choice(copiacartas)
+                            player.append(playercartas)
+                            botcartas = random.choice(copiacartasbot)
+                            bot.append(botcartas) #De manera aleatoria, se seleccionan dos cartas de la baraja de cada uno
+                            c += 1
                         time.sleep(3)
                         while True:
-                            print(f"El bot tiene {cartaspc} cartas")
+                            print(f"El bot tiene ? más {sum(bot[1:])} cartas") #No enseña la primera carta del bot.
                             print(f"Tu tienes {sum(player)} cartas, quieres pedir o pasar?")
-                            print(f"Tus cartas: {player}")
+                            print(f"Tus cartas: {player}") #Lista del jugador
                             print("1. pedir")
                             print("2. pasar")
                             opcion3 = int(input())
@@ -42,43 +52,74 @@ while True:
                                     cartaazar = random.choice(copiacartas)
                                     player.append(cartaazar)
                                     copiacartas.remove(cartaazar)
+                                    if sum(bot)<15:
+                                        cartazarbot = random.choice(copiacartasbot)
+                                        bot.append(cartazarbot)
+                                    print("El bot está pensando")
                                     print("...")
                                     time.sleep(2)
                                 case 2:
-                                    print("El ganador es..")
-                                    time.sleep(1)
-                                    print("...")
-                                    time.sleep(1)
-                                    print("...")
-                                    time.sleep(1)
-                                    print("...")
-                                    if sum(player)>21:
-                                        print(f"Te has pasado de 21 y has perdido")
-                                        break
+                                    if sum(bot)<15:
+                                        cartazarbot = random.choice(copiacartasbot)
+                                        bot.append(cartazarbot)
+                                        print("El bot está pensando")
+                                        print("...")
+                                        time.sleep(3)
                                     else:
-                                        if sum(player)>cartaspc:
-                                            print(f"Has ganado, el bot tenia: {cartaspc} cartas.")
-                                            break
-                                        elif sum(player)==cartaspc:
-                                            print("Han quedado empate")
-                                            print("Reiniciando la ronda...")
-                                            time.sleep(3)
-                                            break
+                                        print("El bot está pensando")
+                                        print("...")
+                                        time.sleep(3)
+                                        print("El ganador es..")
+                                        time.sleep(3)
+                                        if sum(player)>21:
+                                            if sum(player)>sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has perdido, te pasaste de 21 y tienes más que el bot")
+                                                time.sleep(2)
+                                                break
+                                        elif sum(bot)>21:
+                                            if sum(player)<sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has ganado. El bot se pasó")
+                                                time.sleep(2)
+                                                break
                                         else:
-                                            print(f"Has perdido, el bot tenia: {cartaspc} cartas")
-                                            break
+                                            if sum(player)>sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has ganado.")
+                                                time.sleep(2)
+                                                break
+                                            elif sum(player)==sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Han empatado.")
+                                                time.sleep(2)
+                                                break
+                                            else:
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has perdido en el modo FACIL.")
+                                                break
                     case 2:
                         copiacartas = cartas.copy()
+                        copiacartasbot = cartas.copy()
                         print("comenzando el juego...")
                         player = []
-                        cartaspc = random.randint(17, 24)
-                        pchoise = random.choice(copiacartas)
-                        player.append(pchoise)
+                        bot = []
+                        c = 0
+                        for i in range(2):
+                            playercartas = random.choice(copiacartas)
+                            player.append(playercartas)
+                            botcartas = random.choice(copiacartasbot)
+                            bot.append(botcartas) #De manera aleatoria, se seleccionan dos cartas de la baraja de cada uno
                         time.sleep(3)
                         while True:
-                            print(f"El bot tiene ? cartas")
+                            print(f"El bot tiene ? más {sum(bot[1:])} cartas") #No enseña la primera carta del bot.
                             print(f"Tu tienes {sum(player)} cartas, quieres pedir o pasar?")
-                            print(f"Tus cartas: {player}")
+                            print(f"Tus cartas: {player}") #Lista del jugador
                             print("1. pedir")
                             print("2. pasar")
                             opcion3 = int(input())
@@ -87,35 +128,57 @@ while True:
                                     cartaazar = random.choice(copiacartas)
                                     player.append(cartaazar)
                                     copiacartas.remove(cartaazar)
+                                    if sum(bot)<17:
+                                        cartazarbot = random.choice(copiacartasbot)
+                                        bot.append(cartazarbot)
+                                    print("El bot está pensando")
                                     print("...")
                                     time.sleep(2)
                                 case 2:
-                                    print("El ganador es..")
-                                    time.sleep(1)
-                                    print("...")
-                                    time.sleep(1)
-                                    print("...")
-                                    time.sleep(1)
-                                    print("...")
-                                    if sum(player)>21:
-                                        if sum(player)<cartaspc:
-                                            print(f"Has ganado, el bot tenía {cartaspc}")
-                                            break
-                                        else:
-                                            print(f"Has perdido, le bot tenía {cartaspc}")
-                                            break
+                                    if sum(bot)<17:
+                                        cartazarbot = random.choice(copiacartasbot)
+                                        bot.append(cartazarbot)
+                                        print("El bot está pensando")
+                                        print("...")
+                                        time.sleep(3)
                                     else:
-                                        if sum(player)>cartaspc:
-                                            print(f"Has ganado, el bot tenia: {cartaspc} cartas.")
-                                            break
-                                        elif sum(player)==cartaspc:
-                                            print("Han quedado empate")
-                                            print("Reiniciando la ronda...")
-                                            time.sleep(3)
-                                            break
+                                        print("El bot está pensando")
+                                        print("...")
+                                        time.sleep(3)
+                                        print("El ganador es..")
+                                        time.sleep(3)
+                                        if sum(player)>21:
+                                            if sum(player)>sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has perdido, te pasaste de 21 y tienes más que el bot")
+                                                time.sleep(2)
+                                                break
+                                        elif sum(bot)>21:
+                                            if sum(player)<sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has ganado. El bot se pasó")
+                                                time.sleep(2)
+                                                break
                                         else:
-                                            print(f"Has perdido, el bot tenia: {cartaspc} cartas")
-                                            break
+                                            if sum(player)>sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has ganado.")
+                                                time.sleep(2)
+                                                break
+                                            elif sum(player)==sum(bot):
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Han empatado.")
+                                                time.sleep(2)
+                                                break
+                                            else:
+                                                print(f"bot: {sum(bot)}")
+                                                print(f"player: {sum(player)}")
+                                                print("Has perdido en el modo FACIL.")
+                                                break
                     case 3:
                         copiacartas = cartas.copy()
                         print("comenzando el juego...")
@@ -168,12 +231,12 @@ while True:
                     case 4:
                         print("Volviendo al menú...")
                         time.sleep(2)
-                        z += 1
+                        break
                     case any:
                         print("Seleccione una de las opciones")
         case 2:
             print("a. El bot tendrá un numero aleatorio entre el rango que le permita su dificultad.")
-            print("b. Al inicio tendrás una carta al azar entre 1 y 11")
+            print("b. Al inicio tendrás dos cartas al azar entre 1 y 11")
             print("c. Podras pedir cartas para acercarte a 21 (No se repiten)")
             print("d. Cuando pasas terminas la partida.")
             print("e. El jugador que esté más cerca de 21 es el ganador.")
@@ -183,7 +246,7 @@ while True:
         case 3:
             print("Saliendo...")
             time.sleep(3)
-            sys.exit()
+            sys.exit("Gracias por jugar.")
         case any:
             print("Elija una opción valida")
             time.sleep(2)
