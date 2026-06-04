@@ -293,7 +293,7 @@ while True:
                                     if comodin == 1:
                                         copiacartascomodines = cartascomodines.copy()
                                         for i in range(3):
-                                            añadir = random.randint(3, 8)
+                                            añadir = random.randint(1, 9)
                                             copiacartascomodines.append(añadir)
                                         while True:
                                             print(copiacartascomodines)
@@ -333,10 +333,11 @@ while True:
                                         print("-----------------------------------------")
                                         print("Eliminando la ultima carta que robaste...")
                                         print("-----------------------------------------")
+                                        comodin2 -= 1
                                         time.sleep(2)
                                     elif comodin2 == 0:
                                         print("-----------------------")
-                                        print("Ya usaste este comodin.")
+                                        print("No tienes este comodin.")
                                         print("-----------------------")
                                 case any:
                                     print("-----------------------------------------")
