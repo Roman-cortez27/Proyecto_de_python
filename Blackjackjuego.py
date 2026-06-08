@@ -177,9 +177,10 @@ while True:
                                         comodin2 -= 1
                                         time.sleep(2)
                                     elif comodin2 == 0:
-                                        print("-----------------------")
-                                        print("No tienes este comodin.")
-                                        print("-----------------------")
+                                        print("--------------------------------")
+                                        print("No tienes el comodin de eliminar")
+                                        print("--------------------------------")
+                                        time.sleep(2)
                                 case any:
                                     print("-----------------------------------------")
                                     print("Selecciona una de las opciones validas...")
@@ -207,11 +208,11 @@ while True:
                         chance2 = 1 #Lo que define si ya usó el comodín o no
                         while True:
                             if chance == 1:
-                                if random.random() < 0.55:# Probabilidad de comodines 100% (MODO NORMAL)
+                                if random.random() < 0.55:# Probabilidad de comodines 55% (MODO NORMAL)
                                     comodin += 1
                                     chance -= 1
                             if chance2 == 1:
-                                if random.random() < 0.55:# Probabilidad de comodines 100% (MODO NORMAL)
+                                if random.random() < 0.55:# Probabilidad de comodines 55% (MODO NORMAL)
                                     comodin2 += 1
                                     chance2 -= 1
                             print("-------------------------------------------------------")#Menu de juego
@@ -336,9 +337,10 @@ while True:
                                         comodin2 -= 1
                                         time.sleep(2)
                                     elif comodin2 == 0:
-                                        print("-----------------------")
-                                        print("No tienes este comodin.")
-                                        print("-----------------------")
+                                        print("---------------------------------")
+                                        print("No tienes el comodin de eliminar.")
+                                        print("---------------------------------")
+                                        time.sleep(2)
                                 case any:
                                     print("-----------------------------------------")
                                     print("Selecciona una de las opciones validas...")
@@ -366,11 +368,11 @@ while True:
                         chance2 = 1 #Lo que define si ya usó el comodín o no
                         while True:
                             if chance == 1:
-                                if random.random() < 0:# Probabilidad de comodines 100% (MODO DIFICIL)
+                                if random.random() < 0:# Probabilidad de comodines 0% (MODO DIFICIL)
                                     comodin += 1
                                     chance -= 1
                             if chance2 == 1:
-                                if random.random() < 0:# Probabilidad de comodines 100% (MODO DIFICIL)
+                                if random.random() < 0:# Probabilidad de comodines 0% (MODO DIFICIL)
                                     comodin2 += 1
                                     chance2 -= 1
                             print("-------------------------------------------------------")#Menu de juego
